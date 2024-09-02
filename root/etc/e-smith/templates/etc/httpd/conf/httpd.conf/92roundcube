@@ -1,0 +1,46 @@
+{
+    my $status = $roundcube{'status'} || "disabled";
+    return "    # roundcube is disabled in this VirtualHost"
+            unless $status eq 'enabled';
+
+    $OUT = "";
+    my $allow = "ip $localAccess";
+    my $satisfy = 'all';
+    my $name = $roundcube{'Name'} || 'RoundCube IMAP Client';
+    my $version = 81; # php version to use
+    
+    for ('exit-if-none')
+    {
+      if ( (exists($roundcube{'access'}))  &&  ($roundcube{'access'} eq 'public') )
+      {
+            $allow   = 'all granted';
+            $satisfy = 'all';
+      }
+      
+      $OUT .= "#------------------------------------------------------------\n";
+      $OUT .= "# roundcube - $name\n";
+      $OUT .= "#------------------------------------------------------------\n";
+
+      {
+        if ((exists $roundcube{'URL'}) && ($roundcube{'URL'} ne ''))
+        { $OUT .= "Alias  /$roundcube{'URL'}  /usr/share/roundcubemail\n"; }
+      }
+     
+      $OUT .= "Alias  /roundcube  /usr/share/roundcubemail\n";
+      $OUT .= "Alias  /roundcubemail  /usr/share/roundcubemail\n";
+      
+      $OUT .= "\n";
+      $OUT .= "<Directory /usr/share/roundcubemail>\n";
+      $OUT .= "    Require $allow\n";
+      $OUT .= "    AddType application/x-httpd-php .php\n";
+      $OUT .= "<FilesMatch \.php\$\>\n";
+      $OUT .= "SetHandler \"proxy:unix:/var/run/php-fpm/php$version-roundcube.sock|fcgi://localhost\"\n";
+      $OUT .= "</FilesMatch>\n";
+      $OUT .= "</Directory>\n";
+      $OUT .= qq (
+<Directory /usr/share/roundcubemail/installer/>
+  Require all denied
+</Directory>
+                 );
+    }
+}

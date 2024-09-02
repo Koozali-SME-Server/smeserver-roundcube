@@ -1,0 +1,12 @@
+// Name for the sub-folder to upload to
+// Defaults to "Mail Attachments"
+// Can't be sub-folder of sub-folder link folder/sub
+$config["nextcloud_attachment_folder"] = "{$roundcube{'nextcloudFolder'}||'Mail Attachments'}";
+
+// Translate the folder name according to the users configured locale
+// When activating this $config["nextcloud_attachment_folder"] has to be an array
+// of locale => name, e.g.
+// $config["nextcloud_attachment_folder"] = ["en_US" => "Mail Attachments", "de_DE" => "E-Mail Anhänge"]
+// If locale doesn't exist, en_US or first will be used
+// Defaults to false
+$config["nextcloud_attachment_folder_translate_name"] = false;

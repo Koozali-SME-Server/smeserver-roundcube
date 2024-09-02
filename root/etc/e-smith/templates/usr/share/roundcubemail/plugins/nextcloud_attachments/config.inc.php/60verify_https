@@ -1,0 +1,4 @@
+// Enable/Disable certificate validation for https on WebDAV and API requests
+// Defaults to true (enabled)
+$config["nextcloud_attachment_verify_https"] = {$roundcube{'nextcloudVerifyCerts'}||'true'};
+

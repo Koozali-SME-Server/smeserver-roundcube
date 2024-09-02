@@ -1,0 +1,5 @@
+// Full URL to the Nextcloud server 
+// e.g. https://example.com/nextcloud if in sub-path
+// or https://cloud.example.com if in root
+$config["nextcloud_attachment_server"] = "https://{$roundcube{'nextcloudURI'}||$nextcloud{'Virtualhost'}||$DomainName."/nextcloud"}";
+
