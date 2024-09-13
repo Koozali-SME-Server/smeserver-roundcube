@@ -1,0 +1,25 @@
+{
+    $haveSSL = (exists ${modSSL}{status} and ${modSSL}{status} eq "enabled") ?  'yes' : 'no';
+    my $webmailStatus = $roundcube{'status'} || "disabled";
+
+    my $dirs;
+    $dirs{horde} = '/usr/share/roundcubemail';
+    $dirs{webmail} = "$dirs{roundcubemail}";
+    my @places=('webmail','horde','roundcubemail','roundcube');
+    push(@places,$roundcube{'URL'}) if ((exists $roundcube{'URL'}) && ($roundcube{'URL'} ne ''));
+
+    return "    # webmail is disabled in this VirtualHost"
+            unless $webmailStatus eq 'enabled';
+
+    foreach $place (@places)
+    {
+        if (($port eq "$httpPort") && ($haveSSL eq 'yes') )
+        {
+            my $portspec = ($httpsPort eq 443) ? "" : ":$httpsPort";
+            $OUT .= "    RewriteRule ^/$place(/.*|\$)    https://%{HTTP_HOST}${portspec}/$place\$1 [L,R]\n";
+        } else {
+            $OUT .= "    Alias       /$place   $dirs{$place}\n";
+        }
+    }
+}
+

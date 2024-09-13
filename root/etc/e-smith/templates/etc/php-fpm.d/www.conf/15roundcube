@@ -8,7 +8,10 @@ if ($PHP_VERSION eq $phpversion){
     my $memory_limit = ($roundcube{MemoryLimit} || '512M');
     $memory_limit .= 'M' if ($memory_limit =~ m/^\d+$/);
     my $open_basedir= $roundcube{PHPBaseDir} || '';
-    $open_basedir = "/usr/share/roundcubemail:/etc/roundcubemail/:/var/log/roundcubemail:/var/lib/roundcubemail:/var/log/roundcube.log:/var/lib/php/roundcube:/home/e-smith/files/roundcube:/dev/urandom:/proc/meminfo:/usr/share/GeoIP/GeoLite2-Country.mmdb:/proc/cpuinfo:$open_basedir";
+    my $include_path = ".:/usr/share/pear-addons:/usr/share/pear:/usr/share/pear-data/:/usr/share/php".
+       ":/opt/remi/php81/root/usr/share/pear:/opt/remi/php81/root/usr/share/php".
+       ":/opt/remi/php81/root/usr/share/pear-data/:/opt/remi/php82/root/usr/share/pear-data/: /opt/remi/php83/root/usr/share/pear-data/";
+    $open_basedir = "/usr/share/roundcubemail:/etc/roundcubemail/:/var/log/roundcubemail:/var/lib/roundcubemail:/var/log/roundcube.log:/var/lib/php/roundcube:/home/e-smith/files/roundcube:/dev/urandom:/proc/meminfo:/usr/share/GeoIP/GeoLite2-Country.mmdb:/proc/cpuinfo:$open_basedir:$include_path";
     my $id = 'roundcube';
     my $max_children = $roundcube{'PHPmaxChildren'} || 20;
     my $min_spare_servers = $roundcube{'PHPminServers'} || 4;
@@ -42,12 +45,14 @@ slowlog = /var/log/php/roundcube/slow.log
 php_admin_value[sendmail_path] = /usr/sbin/sendmail -t -i -f php@{ $DomainName }
 php_admin_flag[display_errors] = off
 php_admin_flag[log_errors] = on
+php_admin_value[error_reporting] = E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT
 php_admin_value[error_log] = syslog
 php_admin_value[memory_limit] = $memory_limit
 php_admin_value[max_execution_time] = 3600
 php_admin_value[post_max_size] = $max_upload_size
 php_admin_value[upload_max_filesize] = $max_upload_size
-php_admin_value[disable_functions] = system, show_source, symlink, dl, passthru 
+php_admin_value[disable_functions] = system, show_source, symlink, dl, passthru
+php_value[include_path] = $include_path 
 php_admin_value[open_basedir] = $open_basedir
 php_admin_flag[allow_url_fopen] = on
 php_admin_flag[file_upload] = on
