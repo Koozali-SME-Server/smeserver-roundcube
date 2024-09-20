@@ -3,8 +3,11 @@
     my $webmailStatus = $roundcube{'status'} || "disabled";
 
     my $dirs;
-    $dirs{horde} = '/usr/share/roundcubemail';
-    $dirs{webmail} = "$dirs{roundcubemail}";
+    $dirs{roundcube} = '/usr/share/roundcubemail';
+    $dirs{roundcubemail} = "$dirs{roundcube}";
+    $dirs{horde} = "$dirs{roundcube}";
+    $dirs{webmail} = "$dirs{roundcube}";
+
     my @places=('webmail','horde','roundcubemail','roundcube');
     push(@places,$roundcube{'URL'}) if ((exists $roundcube{'URL'}) && ($roundcube{'URL'} ne ''));
 

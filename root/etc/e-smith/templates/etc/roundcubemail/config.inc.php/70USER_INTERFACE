@@ -1,6 +1,23 @@
 // ----------------------------------
 // USER INTERFACE
 // ----------------------------------
+{
+# configuring default folders
+# using same default as was with Horde
+# note: archive, template not available here
+$drafts_mbox=$imap{'draft'}||'Drafts';
+$junk_mbox=$imap{'junkmail'}||'junkmail';
+$sent_mbox=$imap{'sent'}||'Sent';
+$trash_mbox=$imap{'trash'}||'Trash';
+$default_folders=$roundcube{'default_folders'}||'';
+$default_folder =~ tr/'//d;
+my @def_fold=split(',',$default_folders);
+push(@def_fold,('INBOX',$drafts_mbox,$junk_mbox,$sent_mbox,$trash_mbox));
+use List::MoreUtils qw(uniq);
+@def_fold= uniq @def_fold;
+$default_folders=join',' , map "'$_'" , @def_fold;
+$OUT="";
+}
 
 // default messages sort column. Use empty value for default server's sorting, 
 // or 'arrival', 'date', 'subject', 'from', 'to', 'fromto', 'size', 'cc'
@@ -39,29 +56,29 @@ $config['date_long'] = 'Y-m-d H:i';
 // store draft message is this mailbox
 // leave blank if draft messages should not be stored
 // NOTE: Use folder names with namespace prefix (INBOX. on Courier-IMAP)
-$config['drafts_mbox'] = 'Drafts';
+$config['drafts_mbox'] = '{$drafts_mbox}';
 
 // store spam messages in this mailbox
 // NOTE: Use folder names with namespace prefix (INBOX. on Courier-IMAP)
-$config['junk_mbox'] = 'junkmail';
+$config['junk_mbox'] = '{$junk_mbox}';
 
 // store sent message is this mailbox
 // leave blank if sent messages should not be stored
 // NOTE: Use folder names with namespace prefix (INBOX. on Courier-IMAP)
-$config['sent_mbox'] = 'sent-mail';
+$config['sent_mbox'] = '{$sent_mbox}';
 
 // move messages to this folder when deleting them
 // leave blank if they should be deleted directly
 // NOTE: Use folder names with namespace prefix (INBOX. on Courier-IMAP)
-$config['trash_mbox'] = 'Trash';
+$config['trash_mbox'] = '{$trash_mbox}';
 
 // display these folders separately in the mailbox list.
 // these folders will also be displayed with localized names
 // NOTE: Use folder names with namespace prefix (INBOX. on Courier-IMAP)
-$config['default_folders'] = array('INBOX', 'Drafts', 'sent-mail', 'junkmail', 'Trash');
+$config['default_folders'] = array({$default_folders});
 
 // Disable localization of the default folder names listed above
-$config['show_real_foldernames'] = false;
+$config['show_real_foldernames'] = { $roundcube{'show_real_foldernames'} || 'false'; };
 
 // automatically create the above listed default folders on first login
 $config['create_default_folders'] = true;
@@ -79,7 +96,7 @@ $config['enable_spellcheck'] = true;
 
 // Enables spellchecker exceptions dictionary.
 // Setting it to 'shared' will make the dictionary shared by all users.
-$config['spellcheck_dictionary'] = false;
+$config['spellcheck_dictionary'] = true;
 
 // Set the spell checking engine. Possible values:
 // - 'googie'  - the default
@@ -88,7 +105,7 @@ $config['spellcheck_dictionary'] = false;
 // - 'atd'     - install your own After the Deadline server or check with the people at http://www.afterthedeadline.com before using their API
 // Since Google shut down their public spell checking service, you need to 
 // connect to a Nox Spell Server when using 'googie' here. Therefore specify the 'spellcheck_uri'
-$config['spellcheck_engine'] = 'googie';
+$config['spellcheck_engine'] = 'enchant';
 
 // For locally installed Nox Spell Server or After the Deadline services,
 // please specify the URI to call it.

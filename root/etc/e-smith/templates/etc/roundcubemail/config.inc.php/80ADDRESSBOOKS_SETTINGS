@@ -14,7 +14,7 @@ $config['address_book_type'] = 'sql';
 // In order to enable public ldap search, configure an array like the Verisign
 // example further below. if you would like to test, simply uncomment the example.
 // Array key must contain only safe characters, ie. a-zA-Z0-9_
-    $config['ldap_public']['Local_LDAP'] = array('hosts' => array('localhost:389'),
+$config['ldap_public']['Local_LDAP'] = array('hosts' => array('localhost:389'),
 
 {
     $OUT .= "                                   'base_dn'	\=\> " ."'". esmith::util::ldapBase($DomainName)."',";
@@ -39,7 +39,7 @@ $config['address_book_type'] = 'sql';
 // An ordered array of the ids of the addressbooks that should be searched
 // when populating address autocomplete fields server-side. ex: array('sql','Verisign');
 {
-    $OUT .= "\$config['autocomplete_addressbooks'] = array('sql','Local_LDAP');";
+    $OUT .= "\$config['autocomplete_addressbooks'] = array('sql','Local_LDAP');\n";
     $OUT .= "\$config['globaladdressbook_autocomplete'] = true;";
 }
 
