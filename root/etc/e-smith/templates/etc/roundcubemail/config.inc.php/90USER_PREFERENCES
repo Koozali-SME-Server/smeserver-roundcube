@@ -83,7 +83,7 @@ $config['mime_param_folding'] = 1;
 
 // Set true if deleted messages should not be displayed
 // This will make the application run slower
-$config['skip_deleted'] = false;
+$config['skip_deleted'] = true;
 
 // Set true to Mark deleted messages as read as well as deleted
 // False means that a message's read status is not affected by marking it as deleted
@@ -189,7 +189,7 @@ $config['default_font'] = 'Verdana';
 $config['default_font_size'] = '10pt';
 
 // Enables display of email address with name instead of a name (and address in title)
-$config['message_show_email'] = false;
+$config['message_show_email'] = true;
 
 // Default behavior of Reply-All button:
 // 0 - Reply-All always
