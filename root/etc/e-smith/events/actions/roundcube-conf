@@ -3,7 +3,7 @@
 /usr/bin/sed -i -e 's/^.*error_reporting.*$/    \/\/rem/'  /usr/share/roundcubemail/program/lib/Roundcube/bootstrap.php
 # update composer
 
-# if installed before user apache becoem an alias of www 102
+# if installed before user apache becom an alias of www 102
 /bin/rpm --setugids roundcubemail 
 /bin/rpm --setperms roundcubemail 
 

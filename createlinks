@@ -73,7 +73,7 @@ foreach my $event (qw(
    ))
 {
     event_link("qmail-update-user", $event, "20");
-    event_link("roundcube-conf", $event, "03");
+    event_link("roundcube-conf", $event, "05");
 }
 safe_symlink("/usr/share/php/Net/LDAP3","root/usr/share/pear/Net/LDAP3");
 safe_symlink("/usr/share/php/Net/LDAP3.php","root/usr/share/pear/Net/LDAP3.php");
