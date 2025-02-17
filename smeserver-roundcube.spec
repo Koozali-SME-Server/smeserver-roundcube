@@ -86,7 +86,8 @@ fi
 
 %changelog
 * Mon Feb 17 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-7.sme
-- fix roundcube not accessibel after install [SME: 12928]
+- fix roundcube not accessible after install [SME: 12928]
+- avoid need to relog in case of reloading of configuration [SME: 12929]
 
 * Wed Feb 12 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-6.sme
 - fix typo in roundcubemail.action [SME: 12917]

@@ -8,13 +8,23 @@
 	$DB->set_prop('roundcube','access', "private");
 	$DB->set_prop('roundcube','access', "public") if ($PublicAccess =~ /global/);
 	$DB->set_prop('roundcube','status', "disabled") if ($PublicAccess == "none");
-   }
+    }
 
 
 
     my $pw = $rec->prop('DbPassword');
-    return "" if $pw;
 
-    $rec->set_prop('DbPassword', sprintf("%15.0f", int( (1000000000000000) * rand() )));
+    $rec->set_prop('DbPassword', sprintf("%15.0f", int( (1000000000000000) * rand() )))  unless $pw;
+
+    my $pwd = $rec->prop('des_key');
+    unless ($pwd) {
+        open( RANDOM, "/dev/urandom" );
+        my $buf;
+        read( RANDOM, $buf, 17);
+        $pwd = encode_base64($buf);
+        chomp $pwd;
+        close RANDOM;
+        $rec->set_prop('des_key', $pwd);
+    }
     
 }
