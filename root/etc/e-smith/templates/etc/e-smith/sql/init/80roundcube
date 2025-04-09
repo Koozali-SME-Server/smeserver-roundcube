@@ -3,23 +3,27 @@
     my $user = $roundcube{DbUser} || 'roundcube';
     my $pass = $roundcube{DbPassword} || 'changeme';
     $OUT .= <<END
-#! /bin/sh
-    if [ -d /var/lib/mysql/$db ]; then
+#!/bin/sh
+
+
+    if [ ! -d /var/lib/mysql/$db ]; then
 #if you need to add plugins:
-#    /usr/bin/mysql  $db < /usr/share/roundcubemail/plugins/calendar/drivers/database/SQL/mysql.initial.sql
-#    /usr/bin/mysql  $db < /usr/share/roundcubemail/plugins/calendar/drivers/kolab/SQL/mysql.initial.sql
-#    /usr/bin/mysql  $db < /usr/share/roundcubemail/plugins/tasklist/drivers/database/SQL/mysql.initial.sql
-    exit
-    fi
-    /usr/bin/mysql <<EOF
+#    /usr/bin/mariadb  $db < /usr/share/roundcubemail/plugins/calendar/drivers/database/SQL/mysql.initial.sql
+#    /usr/bin/mariadb  $db < /usr/share/roundcubemail/plugins/calendar/drivers/kolab/SQL/mysql.initial.sql
+#    /usr/bin/mariadb  $db < /usr/share/roundcubemail/plugins/tasklist/drivers/database/SQL/mysql.initial.sql
+
+    /usr/bin/mariadb <<EOF
     CREATE DATABASE $db DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
     use $db;
     source /usr/share/roundcubemail/SQL/mysql.initial.sql;
+EOF
+    fi
+    /usr/bin/mariadb <<EOF
     use mysql;
     GRANT ALL PRIVILEGES ON $db.* TO $user\@localhost
             IDENTIFIED BY '$pass';
     flush privileges;
 EOF
-
+exit 0
 END
 }

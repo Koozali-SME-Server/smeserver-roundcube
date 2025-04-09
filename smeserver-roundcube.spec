@@ -1,8 +1,8 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 8
+%define release 9
 
-Summary: smserver rpm to setup roundcube, an IMAP mail client
+Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
@@ -85,6 +85,9 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
+* Tue Apr 08 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-9.sme
+- fix login to roundcube after restore [SME: 12981]
+
 * Sun Mar 30 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-8.sme
 - remove service handling from post-upgrade event [SME: 12977]
 
