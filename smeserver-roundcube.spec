@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 9
+%define release 10
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -85,7 +85,7 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
-* Tue Apr 08 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-9.sme
+* Thu Apr 10 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-10.sme
 - fix login to roundcube after restore [SME: 12981]
 
 * Sun Mar 30 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-8.sme
