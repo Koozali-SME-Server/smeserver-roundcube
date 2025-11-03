@@ -145,7 +145,7 @@ $config['mail_domain'] = '{$DomainName}';
 // Password charset.
 // Use it if your authentication backend doesn't support UTF-8.
 // Defaults to ISO-8859-1 for backward compatibility
-$config['password_charset'] = 'ISO-8859-1';
+$config['password_charset'] = 'UTF-8';
 
 // How many seconds must pass between emails sent by a user
 $config['sendmail_delay'] = 0;
