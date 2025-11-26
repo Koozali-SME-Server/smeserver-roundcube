@@ -12,20 +12,15 @@
 // %d - domain (http hostname $_SERVER['HTTP_HOST'] without the first part)
 // %z - IMAP domain (IMAP hostname without the first part)
 // For example %n = mail.domain.tld, %t = domain.tld
- {$OUT .= "   \$config['smtp_host'] = 'ssl://localhost:$sqpsmtpd{'TCPPort'}';\n";}
-
-
-// SMTP port (default is 25; use 587 for STARTTLS or 465 for the
-// deprecated SSL over SMTP (aka SMTPS))
-//    {$OUT .= "\$config['smtp_port'] = $sqpsmtpd{'TCPPort'};\n";}
+ {$OUT .= "   \$config['smtp_host'] = 'localhost:$qpsmtpd{'TCPPort'}';\n";}
 
 // SMTP username (if required) if you use %u as the username Roundcube
 // will use the current username for login
-{$OUT .= "\$config['smtp_user'] = '%u';\n";}
+{$OUT .= "\$config['smtp_user'] = '';\n";}
 
 // SMTP password (if required) if you use %p as the password Roundcube
 // will use the current user's password for login
-{$OUT .= "\$config['smtp_pass'] = '%p';\n";}
+{$OUT .= "\$config['smtp_pass'] = '';\n";}
 
 // SMTP AUTH type (DIGEST-MD5, CRAM-MD5, LOGIN, PLAIN or empty to use
 // best server supported one)

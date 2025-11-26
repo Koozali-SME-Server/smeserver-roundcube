@@ -14,7 +14,7 @@
 // For example %n = mail.domain.tld, %t = domain.tld
 // WARNING: After hostname change update of mail_host column in users table is
 //          required to match old user data records with the new host.
-    {$OUT .= "   \$config['imap_host'] = 'ssl://localhost:$imaps{TCPPort}';\n";}
+    {$OUT .= "   \$config['imap_host'] = 'localhost:$imap{TCPPort}';\n";}
 
 // TCP port used for IMAP connections
 //{$OUT .= "   \$config['default_port'] = $imaps{TCPPort};\n";}

@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 11
+%define release 12
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -85,6 +85,9 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
+* Tue Nov 25 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-12.sme
+- using localhost imap and smtp without ssl (and auth to send) [SME: 13293]
+
 * Mon Nov 03 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-11.sme
 - set password_charset to UTF-8 [SME: 13256]
 
