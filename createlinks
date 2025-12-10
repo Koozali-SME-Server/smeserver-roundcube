@@ -72,5 +72,17 @@ foreach my $event (qw(
     event_link("qmail-update-user", $event, "20");
     event_link("roundcube-conf", $event, "05");
 }
+
+# mariadb is needed to run for this
+foreach my $event (qw(
+    smeserver-roundcube-update
+    conf-roundcube
+    roundcube-update
+    post-upgrade
+   ))
+{
+    event_link("roundcube-PrimaryDomain", $event, "98");
+}
+
 safe_symlink("/usr/share/php/Net/LDAP3","root/usr/share/pear/Net/LDAP3");
 safe_symlink("/usr/share/php/Net/LDAP3.php","root/usr/share/pear/Net/LDAP3.php");
