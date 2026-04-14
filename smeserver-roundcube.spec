@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 13
+%define release 14
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -18,7 +18,7 @@ Requires: smeserver-release >= 11.0
 Requires: smeserver-apache >= 11.0
 Requires: smeserver-php
 Requires: roundcubemail >= 1.6 
-Requires: roundcubemail < 1.7
+Requires: roundcubemail < 1.6.99
 Requires: composer >= 2.7.8
 Requires: git
 #TODO either fuse with dovecot or put in core
@@ -85,6 +85,9 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
+* Tue Apr 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-14.sme
+- prevent 1.7~ version to install [SME: 13499]
+
 * Wed Dec 10 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-13.sme
 - migrate roundcube.identities.email if primary domain changes [SME: 12738]
   can be disabled using roundcube RewritePrimary = disabled
