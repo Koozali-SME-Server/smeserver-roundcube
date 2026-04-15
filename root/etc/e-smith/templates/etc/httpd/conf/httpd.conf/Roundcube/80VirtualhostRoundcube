@@ -23,7 +23,7 @@ else {
     my $ssl_file_crt = $domains->get_prop($virtualHost, "DomainSSLCertificateFile") || "disabled";
     my $ssl_file_key = $domains->get_prop($virtualHost, "DomainSSLCertificateKeyFile") || "disabled";
     my $ssl_file_chain = $domains->get_prop($virtualHost, "DomainSSLCertificateChainFile") || "disabled";
-    my $DocRoot = "/usr/share/roundcubemail";
+    my $DocRoot = "/usr/share/roundcubemail/public_html";
 
     $OUT = <<"_EOL";
     ServerName $VirtualHost

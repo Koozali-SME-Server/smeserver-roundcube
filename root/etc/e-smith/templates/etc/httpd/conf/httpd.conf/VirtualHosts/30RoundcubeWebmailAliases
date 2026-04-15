@@ -3,7 +3,7 @@
     my $webmailStatus = $roundcube{'status'} || "disabled";
 
     my $dirs;
-    $dirs{roundcube} = '/usr/share/roundcubemail';
+    $dirs{roundcube} = '/usr/share/roundcubemail/public_html';
     $dirs{roundcubemail} = "$dirs{roundcube}";
     $dirs{horde} = "$dirs{roundcube}";
     $dirs{webmail} = "$dirs{roundcube}";
