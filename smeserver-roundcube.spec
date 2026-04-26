@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 16
+%define release 17
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -36,6 +36,7 @@ Requires: roundcube-skin-classic
 Requires: roundcube-plugin-nextcloud_attachments
 Requires: roundcube-plugin-globaladdressbook
 Requires: roundcube-plugin-contextmenu
+Requires: roundcube-plugin-sievefilter_apply
 Requires: php-sabre-dav php-sabre-event php-sabre-http php-sabre-uri2 php-sabre-vobject4 php-sabre-xml2
 Requires: php81-php-pspell php82-php-pspell php83-php-pspell
 Requires: enchant php81-php-enchant php82-php-enchant php83-php-enchant
@@ -85,7 +86,7 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
-* Sun Apr 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-16.sme
+* Sun Apr 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-17.sme
 - add sievefilter_Applu plugin [SME: 13519]
 - fix csp rule for elastic skin
 
