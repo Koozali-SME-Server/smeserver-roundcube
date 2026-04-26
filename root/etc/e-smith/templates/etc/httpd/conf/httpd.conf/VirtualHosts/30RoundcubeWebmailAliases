@@ -26,7 +26,7 @@
 
         $OUT .= "    <Location '/$place'>\n";
         # strict CSP not yet supported see https://github.com/roundcube/roundcubemail/issues/6202 and few others
-        $OUT .= "       Header set Content-Security-Policy \"default-src 'none'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';\"\n";
+        $OUT .= "       Header set Content-Security-Policy \"default-src 'none'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';font-src 'self'; \"\n";
         $OUT .= "    </Location>\n";
 
     }

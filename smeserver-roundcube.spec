@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 15
+%define release 16
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -85,6 +85,10 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
+* Sun Apr 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-16.sme
+- add sievefilter_Applu plugin [SME: 13519]
+- fix csp rule for elastic skin
+
 * Tue Apr 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-15.sme
 - use public_html as entry-point [SME: 13498]
 

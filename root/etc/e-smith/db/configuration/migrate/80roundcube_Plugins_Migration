@@ -5,7 +5,7 @@
     my $plugins = $cdb->get_prop('roundcube','PluginsList') || '';
 
     # force add plugin we use
-    for my $plug (qw(nextcloud_attachments html5_notifier fail2ban message_highlight thunderbird_labels) ) 
+    for my $plug (qw(nextcloud_attachments html5_notifier fail2ban message_highlight thunderbird_labels sievefilter_apply) ) 
             {
             next unless ($plugins !~ "$plug");
             $plugins = $plugins. (($plugins eq "")? "":",") . $plug;
