@@ -87,7 +87,7 @@ fi
 
 %changelog
 * Fri Aug 14 2026 Brian Read <brianr@koozali.org> 1.6-18.sme
-- Adjust requires for 1.7  [SME: 13656]
+- fix [SME: ]
 
 * Sun Apr 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-17.sme
 - add sievefilter_Applu plugin [SME: 13519]
