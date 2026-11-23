@@ -17,8 +17,8 @@ BuildRequires: smeserver-devtools
 Requires: smeserver-release >= 11.0
 Requires: smeserver-apache >= 11.0
 Requires: smeserver-php
-Requires: roundcubemail > 1.6.99
-Requires: roundcubemail < 1.7.99
+Requires: roundcubemail > 1.6
+Requires: roundcubemail < 1.6.99
 Requires: composer >= 2.7.8
 Requires: git
 #TODO either fuse with dovecot or put in core
@@ -86,8 +86,9 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
-* Fri Aug 14 2026 Brian Read <brianr@koozali.org> 1.6-18.sme
-- fix [SME: ]
+* Sun Nov 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-18.sme
+- upgrade SQL db when needed [SME: 13852]
+- set default PluginList  [SME: 13851]
 
 * Sun Apr 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-17.sme
 - add sievefilter_Applu plugin [SME: 13519]
