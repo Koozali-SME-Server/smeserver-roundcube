@@ -19,23 +19,23 @@ EOF
         echo "Updating core Roundcube database..."
         /usr/bin/php81 /usr/share/roundcubemail/bin/updatedb.sh --package=roundcube --dir=/usr/share/roundcubemail/SQL
 
-        PLUGINS_RAW=$(/sbin/e-smith/config getprop roundcube PluginsList)
-        if [ -z "$PLUGINS_RAW" ]; then
+        PLUGINS_RAW=\$(/sbin/e-smith/config getprop roundcube PluginsList)
+        if [ -z "\$PLUGINS_RAW" ]; then
            echo "No active plugins found in PluginsList."
            exit 0
         fi
         IFS=',' read -ra PLUGINS <<< "$PLUGINS_RAW"
 
-        for plugin in "${PLUGINS[@]}"; do
+        for plugin in "\$\{PLUGINS[\@]\}"; do
             # Trim any accidental whitespace
-            plugin=$(echo "$plugin" | xargs)
-            PLUGIN_SQL_DIR="/usr/share/roundcubemail/plugins/$plugin/SQL"
+            plugin=\$(echo "\$plugin" | xargs)
+            PLUGIN_SQL_DIR="/usr/share/roundcubemail/plugins/\$plugin/SQL"
 
-            if [ -d "$PLUGIN_SQL_DIR" ]; then
+            if [ -d "\$PLUGIN_SQL_DIR" ]; then
             echo "Updating database for plugin: $plugin"
-            /usr/bin/php81 /usr/share/roundcubemail/bin/updatedb.sh --package="$plugin" --dir="$PLUGIN_SQL_DIR"
+            /usr/bin/php81 /usr/share/roundcubemail/bin/updatedb.sh --package="\$plugin" --dir="\$PLUGIN_SQL_DIR"
             else
-            echo "Skipping $plugin (no SQL directory found)"
+            echo "Skipping \$plugin (no SQL directory found)"
             fi
         done
 
