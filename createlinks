@@ -43,6 +43,15 @@ for my $event (qw(
     templates2events("/etc/e-smith/sql/init/80roundcube", $event);
 
 }
+for my $event (qw(
+            smeserver-dovecot-update
+	    email-update
+	    ))
+{
+
+    templates2events("/usr/share/roundcubemail/plugins/managesieve/config.inc.php", $event);
+    templates2events("/usr/share/roundcubemail/plugins/nextcloud_attachments/config.inc.php", $event);
+}
 
 #restart specific services to avoid to reboot after the installation
 for  my $event (qw(
