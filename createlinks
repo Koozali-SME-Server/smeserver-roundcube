@@ -60,7 +60,10 @@ for  my $event (qw(
     roundcube-update
     ))
 {
+    # for up to 1.6 on SME11
     safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/php81-php-fpm");
+    # since 1.7 on SME11
+    safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/php85-php-fpm");
     safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/mysql.init");
     safe_symlink("sigusr1", "root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
     safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/dovecot");
@@ -76,6 +79,7 @@ foreach my $event (qw(
 {
 
     templates2events("/etc/opt/remi/php81/php-fpm.d/www.conf",$event);
+    templates2events("/etc/opt/remi/php85/php-fpm.d/www.conf",$event);
     templates2events("/etc/httpd/conf/httpd.conf", $event);
     templates2events("/etc/dovecot/dovecot.conf", $event);
     event_link("qmail-update-user", $event, "20");

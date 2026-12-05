@@ -1,5 +1,5 @@
 {
- my $phpversion="81";
+ my $phpversion="85";
 
 if ($PHP_VERSION eq $phpversion){
   if (($roundcube{'status'} || 'disabled') eq 'enabled'){
@@ -9,8 +9,8 @@ if ($PHP_VERSION eq $phpversion){
     $memory_limit .= 'M' if ($memory_limit =~ m/^\d+$/);
     my $open_basedir= $roundcube{PHPBaseDir} || '';
     my $include_path = ".:/usr/share/pear-addons:/usr/share/pear:/usr/share/pear-data/:/usr/share/php".
-       ":/opt/remi/php81/root/usr/share/pear:/opt/remi/php81/root/usr/share/php".
-       ":/opt/remi/php81/root/usr/share/pear-data/:/opt/remi/php82/root/usr/share/pear-data/:/opt/remi/php83/root/usr/share/pear-data/";
+       ":/opt/remi/php$phpversion/root/usr/share/pear:/opt/remi/php$phpversion/root/usr/share/php".
+       ":/opt/remi/php$phpversion/root/usr/share/pear-data/";
     $open_basedir = "/usr/share/roundcubemail:/etc/roundcubemail/:/var/log/roundcubemail:/var/lib/roundcubemail:/var/log/roundcube.log:/var/lib/php/roundcube:/home/e-smith/files/roundcube:/dev/urandom:/proc/meminfo:/usr/share/GeoIP/GeoLite2-Country.mmdb:/proc/cpuinfo:$open_basedir:$include_path";
     my $id = 'roundcube';
     my $max_children = $roundcube{'PHPmaxChildren'} || 20;

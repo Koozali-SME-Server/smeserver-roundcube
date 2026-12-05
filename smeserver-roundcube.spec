@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
-%define version 1.6
-%define release 20
+%define version 1.7
+%define release 1
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -17,8 +17,8 @@ BuildRequires: smeserver-devtools
 Requires: smeserver-release >= 11.0
 Requires: smeserver-apache >= 11.0
 Requires: smeserver-php
-Requires: roundcubemail > 1.6
-Requires: roundcubemail < 1.6.99
+Requires: roundcubemail > 1.7
+Requires: roundcubemail < 1.7.99
 Requires: composer >= 2.7.8
 Requires: git
 #TODO either fuse with dovecot or put in core
@@ -87,6 +87,9 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
+* Fri Dec 04 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.7-1.sme
+- upgrade to roundcube 1.7 and php85 [SME: 13656]
+
 * Fri Dec 04 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-20.sme
 - improve SQL db upgrade [SME: 13852]
 

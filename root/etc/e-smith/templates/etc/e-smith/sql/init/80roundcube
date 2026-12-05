@@ -38,8 +38,7 @@ EOF
             /usr/bin/mariadb $db < /usr/share/roundcubemail/SQL/roundcube.fix
         fi
         pushd /usr/share/roundcubemail/ >/dev/null
-        /usr/bin/php81 /usr/share/roundcubemail/bin/updatedb.sh --package=roundcube --dir=/usr/share/roundcubemail/SQL
-        #/usr/bin/php81 bin/update.sh -v ? -y
+        /usr/bin/php85 /usr/share/roundcubemail/bin/updatedb.sh --package=roundcube --dir=/usr/share/roundcubemail/SQL
         popd >/dev/null
         PLUGINS_RAW=\$(/sbin/e-smith/config getprop roundcube PluginsList)
         if [ -z "\$PLUGINS_RAW" ]; then
@@ -55,7 +54,7 @@ EOF
 
             if [ -d "\$PLUGIN_SQL_DIR" ]; then
             echo "Updating database for plugin: $plugin"
-            /usr/bin/php81 /usr/share/roundcubemail/bin/updatedb.sh --package="\$plugin" --dir="\$PLUGIN_SQL_DIR"
+            /usr/bin/php85 /usr/share/roundcubemail/bin/updatedb.sh --package="\$plugin" --dir="\$PLUGIN_SQL_DIR"
             else
             echo "Skipping \$plugin (no SQL directory found)"
             fi

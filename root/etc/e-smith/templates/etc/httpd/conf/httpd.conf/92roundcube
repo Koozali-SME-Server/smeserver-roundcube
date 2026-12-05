@@ -7,7 +7,7 @@
     my $allow = "ip $localAccess";
     my $satisfy = 'all';
     my $name = $roundcube{'Name'} || 'RoundCube IMAP Client';
-    my $version = 81; # php version to use
+    my $version = 85; # php version to use
     
     for ('exit-if-none')
     {
