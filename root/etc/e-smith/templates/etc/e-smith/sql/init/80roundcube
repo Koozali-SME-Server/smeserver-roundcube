@@ -12,17 +12,39 @@
             IDENTIFIED BY '$pass';
     flush privileges;
 EOF
+    DUMP_FILE="/etc/e-smith/sql/init/01_roundcube.sql"
+    if [ -f "\$DUMP_FILE" ]; then
+        echo "Found \$DUMP_FILE: converting MyISAM tables to InnoDB and importing..."
+        sed -i -e 's/ENGINE=MyISAM/ENGINE=InnoDB/g' "\$DUMP_FILE"
 
-    if [ ! -f /var/lib/mysql/$db/users.ibd ] ; then
+        if /usr/bin/mariadb < "\$DUMP_FILE"; then
+            echo "Import of \$DUMP_FILE succeeded. Removing dump file..."
+            rm -f "\$DUMP_FILE"
+        else
+            echo "ERROR: Import of \$DUMP_FILE failed."
+            exit 1
+        fi
+    fi
+    # Check if the database is initialized by querying the system table instead of checking .ibd files
+    DB_VER=\$(/usr/bin/mariadb -N -s -e "SELECT value FROM roundcube.system WHERE name='roundcube-version';" 2>/dev/null)
+
+    if [ -z "\$DB_VER" ]; then
+        echo "Initializing new Roundcube database..."
         cat /usr/share/roundcubemail/SQL/mysql.initial.sql | /usr/bin/mariadb $db
     else
-        echo "Updating core Roundcube database..."
+        echo "Updating core Roundcube database (current schema: \$DB_VER)..."
+        if [ "\$DB_VER" -lt 2020020101 ] && [ -f /usr/share/roundcubemail/SQL/roundcube.fix ]; then
+            echo "Legacy schema (\$DB_VER) detected: applying roundcube.fix..."
+            /usr/bin/mariadb $db < /usr/share/roundcubemail/SQL/roundcube.fix
+        fi
+        pushd /usr/share/roundcubemail/ >/dev/null
         /usr/bin/php81 /usr/share/roundcubemail/bin/updatedb.sh --package=roundcube --dir=/usr/share/roundcubemail/SQL
-
+        #/usr/bin/php81 bin/update.sh -v ? -y
+        popd >/dev/null
         PLUGINS_RAW=\$(/sbin/e-smith/config getprop roundcube PluginsList)
         if [ -z "\$PLUGINS_RAW" ]; then
-           echo "No active plugins found in PluginsList."
-           exit 0
+            echo "No active plugins found in PluginsList."
+            exit 0
         fi
         IFS=',' read -ra PLUGINS <<< "$PLUGINS_RAW"
 

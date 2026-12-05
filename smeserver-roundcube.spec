@@ -1,6 +1,6 @@
 %define name smeserver-roundcube
 %define version 1.6
-%define release 19
+%define release 20
 
 Summary: smeserver rpm to setup roundcube, an IMAP mail client
 Name: %{name}
@@ -63,6 +63,7 @@ rm -f %{name}-%{version}-filelist
    --dir /var/lib/php/roundcube/tmp 'attr(0755,www,www)' \
    --dir /var/lib/php/roundcube/opcache 'attr(0755,www,www)' \
    --dir /var/lib/php/roundcube/session 'attr(0755,www,www)' \
+   --ignoredir /usr/share/roundcubemail --ignoredir /usr/share/roundcubemail/SQL \
   > %{name}-%{version}-filelist
 echo "%doc COPYING"  >> %{name}-%{version}-filelist
 
@@ -86,6 +87,9 @@ fi
 %attr(755,root,root) /usr/bin/rcplugin_update.sh
 
 %changelog
+* Fri Dec 04 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-20.sme
+- improve SQL db upgrade [SME: 13852]
+
 * Sun Nov 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.6-19.sme
 - expand plugins templates for important email events [SME: 13784]
 

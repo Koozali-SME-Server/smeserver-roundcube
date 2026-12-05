@@ -1,0 +1,26 @@
+USE roundcube;
+
+TRUNCATE TABLE `cache`;
+TRUNCATE TABLE `cache_index`;
+TRUNCATE TABLE `cache_thread`;
+TRUNCATE TABLE `cache_messages`;
+
+DELETE FROM `identities` WHERE `user_id` NOT IN (SELECT `user_id` FROM `users`);
+DELETE FROM `contacts` WHERE `user_id` NOT IN (SELECT `user_id` FROM `users`);
+DELETE FROM `contactgroups` WHERE `user_id` NOT IN (SELECT `user_id` FROM `users`);
+DELETE FROM `searches` WHERE `user_id` NOT IN (SELECT `user_id` FROM `users`);
+DELETE FROM `dictionary` WHERE `user_id` IS NOT NULL AND `user_id` NOT IN (SELECT `user_id` FROM `users`);
+DELETE FROM `contactgroupmembers` WHERE `contactgroup_id` NOT IN (SELECT `contactgroup_id` FROM `contactgroups`);
+DELETE FROM `contactgroupmembers` WHERE `contact_id` NOT IN (SELECT `contact_id` FROM `contacts`);
+
+ALTER TABLE `identities` ADD CONSTRAINT `user_id_fk_identities` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `contacts` ADD CONSTRAINT `user_id_fk_contacts` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `contactgroups` ADD CONSTRAINT `user_id_fk_contactgroups` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `contactgroupmembers` ADD CONSTRAINT `contactgroup_id_fk_contactgroupmembers` FOREIGN KEY (`contactgroup_id`) REFERENCES `contactgroups`(`contactgroup_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `contactgroupmembers` ADD CONSTRAINT `contact_id_fk_contactgroupmembers` FOREIGN KEY (`contact_id`) REFERENCES `contacts`(`contact_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `searches` ADD CONSTRAINT `user_id_fk_searches` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `dictionary` ADD CONSTRAINT `user_id_fk_dictionary` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `cache` ADD CONSTRAINT `user_id_fk_cache` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `cache_index` ADD CONSTRAINT `user_id_fk_cache_index` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `cache_thread` ADD CONSTRAINT `user_id_fk_cache_thread` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `cache_messages` ADD CONSTRAINT `user_id_fk_cache_messages` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE ON UPDATE CASCADE;

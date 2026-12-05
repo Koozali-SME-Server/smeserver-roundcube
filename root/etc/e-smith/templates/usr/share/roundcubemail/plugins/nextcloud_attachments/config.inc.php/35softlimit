@@ -1,5 +1,5 @@
 // Limit to show a warning at for large attachments.
 // has to be smaller then $config['max_message_size']
 // set to null to disable
-$config["nextcloud_attachment_softlimit"] = "{$roundcube{'NCsoftlimit'}||$qmail{'MaxMessageSize'}||'25M'}";
+$config["nextcloud_attachment_softlimit"] = "{$roundcube{'NCsoftlimit'}||$postfix{'MaxMessageSize'}||'15000000'}";
 
