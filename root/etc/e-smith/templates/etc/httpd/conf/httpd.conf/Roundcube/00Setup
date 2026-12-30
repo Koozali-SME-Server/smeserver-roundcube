@@ -5,7 +5,7 @@
 
     # Make scalars from some of the properties of the domain
     $virtualHost = $domain->key;
-    $virtualHostContent = $domain->prop('Content');
+    $haveSSL = (($modSSL{'status'} || 'disabled') eq 'enabled') ? 'yes' : 'no';
     $OUT = "";
 }
 

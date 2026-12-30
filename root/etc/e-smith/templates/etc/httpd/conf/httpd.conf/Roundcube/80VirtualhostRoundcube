@@ -1,40 +1,72 @@
 {
-my $status = $roundcube{'status'} || "disabled";
-if (($port eq "80") ){
-    $OUT = <<"_EOL";
-        # PORT FORWARD FROM 80 TO: 443
-        ServerName  $virtualHost
-_EOL
+  use esmith::DomainsDB;
+  my $domains = esmith::DomainsDB->open_ro;
+  my $status = $roundcube{'status'} || "disabled";
+  my $DocRoot = "/usr/share/roundcubemail/public_html";
 
-    $OUT .= <<_EOL;
-        ServerAlias
-        SSLProxyEngine On
-        RewriteEngine on
-        RewriteCond %\{REQUEST_URI\} !^/.well-known/acme-challenge [NC]
-        RewriteCond %\{HTTPS\} off
-        RewriteRule ^/(.*) https://%\{HTTP_HOST\}/$1 [NC,R,L]
-_EOL
+  $OUT  = "    # roundcube webmail for $virtualHost\n";
+  $OUT .= "    ServerName $virtualHost\n";
+  $OUT .= "    DocumentRoot  $DocRoot\n";
+  $OUT .= "    DirectoryIndex index.php\n";
+  
+  $OUT .= "    RewriteEngine on\n";
+  $OUT .= "    RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)\n";
+  $OUT .= "    RewriteRule .* - [F]\n";
 
+  if ( ($port eq $httpPort) && ($haveSSL eq 'yes') ){
+    my $portspec = ($httpsPort eq 443) ? "" : ":$httpsPort";
+    $OUT .= "    RewriteCond %{REQUEST_URI} !^/\\.well-known/acme-challenge/\n";
+    $OUT .= "    RewriteRule ^/(.*|\$) https://%{HTTP_HOST}${portspec}/\$1 [R,L]\n";
+    if ( ($port eq $httpPort) && ($status ne 'enabled') ) {
+        $OUT .= "    # roundcube is disabled\n";
+        $OUT .= "    <Location />\n        Require all denied\n    </Location>\n";
+    }
+    return;
+  }
+
+  if ( ($port eq "$httpsPort") && ($haveSSL eq 'yes') ) {
+    $OUT .= "    SSLEngine on\n";
+    $OUT .= "    SSLCompression off\n"; 
+
+    # Per-domain certificate (same rules as VirtualHosts/10SSLCert),
+    # otherwise the global modSSL certificate is inherited.
+    my $crt = $domains->get_prop($virtualHost, "DomainSSLCertificateFile") || "disabled";
+    my $key = $domains->get_prop($virtualHost, "DomainSSLCertificateKeyFile") || "disabled";
+    my $chain = $domains->get_prop($virtualHost, "DomainSSLCertificateChainFile") || "disabled";
+
+    if ($crt && $key && -e $crt && -e $key)
+    {
+        $OUT .= "    SSLCertificateFile $crt\n";
+        $OUT .= "    SSLCertificateKeyFile $key\n";
+        $OUT .= "    SSLCertificateChainFile $chain\n" if ($chain && -e $chain);
+    }
+
+    # HSTS (same defaults as VirtualHosts/29HSTS)
+    my $crtFile = $crt || $modSSL{'crt'} || '';
+    if ($crtFile && -e $crtFile && (($domains->get_prop($virtualHost, 'HSTS') || 'enabled') eq 'enabled'))
+    {
+        my $age = $domains->get_prop($virtualHost, 'HSTSage') || '31536000';
+        $OUT .= "    Header always set Strict-Transport-Security \"max-age=$age\"\n";
+    }
+
+    $OUT .= "    RequestHeader set X-Forwarded-Proto \"https\"\n";
+    if ($status ne 'enabled')
+    {
+        $OUT .= "    # roundcube is disabled\n";
+        $OUT .= "    <Location />\n        Require all denied\n    </Location>\n";
+        return;
+    } 
+    else 
+    {
+        $OUT .= "    <Location />\n";
+        # strict CSP not yet supported by roundcube, same policy as /webmail
+        $OUT .= "       Header set Content-Security-Policy \"default-src 'none'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';font-src 'self'; \"\n";
+        $OUT .= "    </Location>\n";
+        $OUT .= "    Alias /icons/ /usr/share/httpd/icons/\n";
+    }
+
+  }
+
+  # Directory permissions and the php-fpm handler for 
+  # /usr/share/roundcubemail/public_html set in 92roundcube
 }
-else {
-
-    use esmith::DomainsDB;
-    my $domains = esmith::DomainsDB->open_ro;
-    my $ssl_file_crt = $domains->get_prop($virtualHost, "DomainSSLCertificateFile") || "disabled";
-    my $ssl_file_key = $domains->get_prop($virtualHost, "DomainSSLCertificateKeyFile") || "disabled";
-    my $ssl_file_chain = $domains->get_prop($virtualHost, "DomainSSLCertificateChainFile") || "disabled";
-    my $DocRoot = "/usr/share/roundcubemail/public_html";
-
-    $OUT = <<"_EOL";
-    ServerName $VirtualHost
-    DocumentRoot  $DocRoot
-    SSLEngine On
-    SSLCompression off
-_EOL
-
-    $OUT .= "    SSLCertificateFile $ssl_file_crt\n" unless $ssl_file_crt eq 'disabled';
-    $OUT .= "    SSLCertificateChainFile $ssl_file_chain\n" unless $ssl_file_chain eq 'disabled';
-    $OUT .= "    SSLCertificateKeyFile $ssl_file_key\n" unless ( $ssl_file_key eq 'disabled' || ! -e $ssl_file_chain );
-
-}
-
